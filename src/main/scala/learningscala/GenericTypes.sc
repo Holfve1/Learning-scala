@@ -120,6 +120,30 @@ def tuplized[A, B](in: (A, B)) = in._1
 // res: String = 1a
 //===============
 
+sealed trait Sum[A, B] {
+  def fold[C](left: A => C, right: B => C): C =
+    this match {
+      case Left(a) => left(a)
+      case Right(b) => right(b)
+    }
+}
+final case class Left[A, B](value: A) extends Sum[A, B]
+final case class Right[A, B](value: B) extends Sum[A, B]
+
+  //===============
+
+sealed trait Maybe[A] {
+  def fold[B](full: A => B, empty: B): B =
+    this match {
+      case Full(v) => full(v)
+      case Empty() => empty
+  }
+}
+final case class Full[A](value: A) extends Maybe[A]
+final case class Empty[A]() extends Maybe[A]
+
+//===============
+
 
 
 
